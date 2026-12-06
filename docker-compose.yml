@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: ./_docker/python
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:?set PYTHON_VERSION in .env}
+    env_file:
+      - ./src/.env
+    volumes:
+      - ./src:/app
+      - uv-venv:/opt/venv
+      - uv-cache:/root/.cache/uv
+    stdin_open: true
+    tty: true
+
+volumes:
+  uv-venv:
+  uv-cache:
